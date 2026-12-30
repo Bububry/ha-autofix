@@ -1,0 +1,177 @@
+# Renames and moves, one block each. No Python needed to add one.
+#
+#   old / new   "module:Name", or "module:Name.MEMBER" for enum members
+#   literal     use instead of `new` when the name is simply gone
+#   also        other modules the old name can be imported from
+#   removed_in  release where the old name stops working
+#   needs_ha    oldest release that has the new name (omit if all do)
+
+[pack]
+name = "2027"
+
+[rules]
+unit-constants = "CONCENTRATION_* becomes UnitOfRatio / UnitOfDensity"
+tracker-imports = "device_tracker classes import from the package, not config_entry"
+const-attributes = "Device ATTR_* constants leave homeassistant.const"
+climate-enum = "ClimateEntityStateAttribute members are renamed"
+
+[[rename]]
+rule = "unit-constants"
+old = "homeassistant.const:CONCENTRATION_PARTS_PER_MILLION"
+new = "homeassistant.const:UnitOfRatio.PARTS_PER_MILLION"
+removed_in = "2027.8"
+needs_ha = "2026.7"
+
+[[rename]]
+rule = "unit-constants"
+old = "homeassistant.const:CONCENTRATION_PARTS_PER_BILLION"
+new = "homeassistant.const:UnitOfRatio.PARTS_PER_BILLION"
+removed_in = "2027.8"
+needs_ha = "2026.7"
+
+[[rename]]
+rule = "unit-constants"
+old = "homeassistant.const:CONCENTRATION_MICROGRAMS_PER_CUBIC_METER"
+new = "homeassistant.const:UnitOfDensity.MICROGRAMS_PER_CUBIC_METER"
+removed_in = "2027.8"
+needs_ha = "2026.7"
+
+[[rename]]
+rule = "unit-constants"
+old = "homeassistant.const:CONCENTRATION_MILLIGRAMS_PER_CUBIC_METER"
+new = "homeassistant.const:UnitOfDensity.MILLIGRAMS_PER_CUBIC_METER"
+removed_in = "2027.8"
+needs_ha = "2026.7"
+
+[[rename]]
+rule = "unit-constants"
+old = "homeassistant.const:CONCENTRATION_GRAMS_PER_CUBIC_METER"
+new = "homeassistant.const:UnitOfDensity.GRAMS_PER_CUBIC_METER"
+removed_in = "2027.8"
+needs_ha = "2026.7"
+
+[[rename]]
+rule = "unit-constants"
+old = "homeassistant.const:CONCENTRATION_MICROGRAMS_PER_CUBIC_FOOT"
+new = "homeassistant.const:UnitOfDensity.MICROGRAMS_PER_CUBIC_FOOT"
+removed_in = "2027.8"
+needs_ha = "2026.7"
+
+[[rename]]
+rule = "unit-constants"
+old = "homeassistant.const:CONCENTRATION_PARTS_PER_CUBIC_METER"
+literal = "p/m³"
+removed_in = "2027.8"
+
+[[rename]]
+rule = "tracker-imports"
+old = "homeassistant.components.device_tracker.config_entry:TrackerEntity"
+new = "homeassistant.components.device_tracker:TrackerEntity"
+removed_in = "2027.6"
+
+[[rename]]
+rule = "tracker-imports"
+old = "homeassistant.components.device_tracker.config_entry:TrackerEntityDescription"
+new = "homeassistant.components.device_tracker:TrackerEntityDescription"
+removed_in = "2027.6"
+
+[[rename]]
+rule = "tracker-imports"
+old = "homeassistant.components.device_tracker.config_entry:ScannerEntity"
+new = "homeassistant.components.device_tracker:ScannerEntity"
+removed_in = "2027.6"
+
+[[rename]]
+rule = "tracker-imports"
+old = "homeassistant.components.device_tracker.config_entry:SourceType"
+new = "homeassistant.components.device_tracker:SourceType"
+removed_in = "2027.6"
+
+[[rename]]
+rule = "tracker-imports"
+old = "homeassistant.components.device_tracker.config_entry:BaseTrackerEntity"
+new = "homeassistant.components.device_tracker:BaseTrackerEntity"
+removed_in = "2027.6"
+needs_ha = "2026.6"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_CONFIGURATION_URL"
+literal = "configuration_url"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_CONNECTIONS"
+literal = "connections"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_DEFAULT_NAME"
+literal = "default_name"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_HW_VERSION"
+literal = "hw_version"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_IDENTIFIERS"
+literal = "identifiers"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_MANUFACTURER"
+literal = "manufacturer"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_MODEL"
+literal = "model"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_MODEL_ID"
+literal = "model_id"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_SERIAL_NUMBER"
+literal = "serial_number"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_SUGGESTED_AREA"
+literal = "suggested_area"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "const-attributes"
+old = "homeassistant.const:ATTR_SW_VERSION"
+literal = "sw_version"
+removed_in = "2027.12"
+
+[[rename]]
+rule = "climate-enum"
+old = "homeassistant.components.climate.const:ClimateEntityStateAttribute.TEMPERATURE"
+new = "homeassistant.components.climate.const:ClimateEntityStateAttribute.TARGET_TEMPERATURE"
+also = ["homeassistant.components.climate"]
+removed_in = "2027.2"
+needs_ha = "2026.8"
+
+[[rename]]
+rule = "climate-enum"
+old = "homeassistant.components.climate.const:ClimateEntityStateAttribute.HUMIDITY"
+new = "homeassistant.components.climate.const:ClimateEntityStateAttribute.TARGET_HUMIDITY"
+also = ["homeassistant.components.climate"]
+removed_in = "2027.2"
+needs_ha = "2026.8"
