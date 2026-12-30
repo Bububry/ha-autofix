@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ha-autofix"
+version = "0.1.0"
+description = "Fix Home Assistant integration code that broke or is about to"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+ha-autofix = "ha_autofix.cli:main"
+
+[tool.setuptools]
+packages = ["ha_autofix", "ha_autofix.rules"]
+
+[tool.setuptools.package-data]
+ha_autofix = ["packs/*.toml"]

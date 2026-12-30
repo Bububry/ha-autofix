@@ -1,0 +1,2 @@
+manual = ["device-config-entries", "via-device"]
+needs_ha = "2026.9"

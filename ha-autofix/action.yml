@@ -1,0 +1,21 @@
+name: ha-autofix
+description: Fail the build if an integration still uses code Home Assistant is removing
+branding:
+  icon: check-circle
+  color: blue
+inputs:
+  path:
+    description: Folder to check
+    default: "."
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.14"
+    - shell: bash
+      run: pip install "$GITHUB_ACTION_PATH"
+    - shell: bash
+      run: ha-autofix "$TARGET" --check
+      env:
+        TARGET: ${{ inputs.path }}
